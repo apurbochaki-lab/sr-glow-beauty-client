@@ -4,16 +4,22 @@ import { useMemo } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, ShoppingBag, MessageCircle, LayoutDashboard, Heart, HeartIcon } from "lucide-react";
+import { getSessionClient } from "@/lib/sessions/session-client";
+import { authClient } from "@/lib/auth-client";
 
 export default function Navbar() {
     const pathname = usePathname();
 
+    // User Session :
+    const { data: sessionData, isPending } = authClient.useSession()
+    console.log(sessionData)
+
     // Session o Role-er dummy data
-    const session = false;
-    const role = "Admin";
+    const session = sessionData?.user
+    const role = sessionData?.user?.role
 
     // Ekhon shudhu isAdmin true holei Dashboard dekhabe
-    const isAdmin = session && role === "Admin";
+    const isAdmin = session && role === "admin";
 
     // useMemo bebohar kore conditional routing
     const navLinks = useMemo(() => {
