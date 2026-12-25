@@ -8,6 +8,7 @@ import "./globals.css";
 import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import { Suspense } from "react";
+import { Toaster } from "react-hot-toast";
 
 // English Heading
 const playfair = Playfair_Display({
@@ -61,6 +62,8 @@ export default function RootLayout({ children }) {
 
         {children}
         <Footer />
+
+        <Toaster />
       </body>
     </html>
   );

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 const RegisterPage = () => {
     // Form Data State
@@ -71,7 +72,7 @@ const RegisterPage = () => {
         e.preventDefault();
         if (!validateForm()) return;
 
-        console.log("Register Data:", formData);
+        // console.log("Register Data:", formData);
         // TODO: Add Better Auth signup code here
 
         const { data, error } = await authClient.signUp.email({
@@ -84,10 +85,10 @@ const RegisterPage = () => {
         })
 
         if (!error) {
-            console.log("Welcome Home...");
+            toast.success("Login successful")
             router.push("/shop")
         } else {
-            console.log("Something went wrong! Try later");
+            toast.error("Something went wrong! Try later");
         }
 
         console.log("Data:", data)
@@ -100,18 +101,18 @@ const RegisterPage = () => {
     // Google Login Handler (Primary Method)
     const handleGoogle = async () => {
         // TODO: Add Better Auth Google OAuth code here
-        console.log("Trigger Google Login");
+        // console.log("Trigger Google Login");
 
-        await authClient.signIn.social({
+        const google = await authClient.signIn.social({
             provider: "google"
         })
 
         if (google?.data?.redirect) {
             // router.push("/shop")
-            console.log("Goggle login done")
+            toast.success("Please wait...")
         }
         else {
-            console.log("Something went wrong! Try Later...")
+            toast.error("Something went wrong! Try Later...")
         }
         // console.log("Google login done...", google)
     };

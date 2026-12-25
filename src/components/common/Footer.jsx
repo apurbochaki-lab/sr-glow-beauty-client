@@ -1,5 +1,8 @@
+"use client"
+
 import { MessageCircle } from 'lucide-react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import React from 'react';
 
 const Footer = () => {
@@ -9,6 +12,11 @@ const Footer = () => {
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
         "Hello SR Glow Beauty! I would like to know more about your products."
     )}`;
+
+    const pathname = usePathname()
+    if (pathname.includes("dashboard")) {
+        return null
+    }
 
     return (
         <div>

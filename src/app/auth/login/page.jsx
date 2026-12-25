@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
+import toast from "react-hot-toast";
 
 const LoginPage = () => {
     // Form Data State
@@ -63,9 +64,9 @@ const LoginPage = () => {
         })
 
         if (!error) {
-            console.log("Email Login Successful")
+            toast.success("Login successful")
         } else {
-            console.log("Something went wrong! Try later...")
+            toast.error("Something went wrong! Try later...")
         }
     };
 
@@ -73,12 +74,18 @@ const LoginPage = () => {
 
     // Google Login Handler (Primary Method)
     const handleGoogleLogin = async () => {
-        console.log("Trigger Google Login");
 
-        await authClient.signIn.social({
+        const google = await authClient.signIn.social({
             provider: "google",
             callbackURL: "/shop"
         })
+
+        if (google?.data?.redirect) {
+            toast.success("Please wait...")
+        }
+        else {
+            toast.error("Something went wrong! Try Later...")
+        }
     };
 
 

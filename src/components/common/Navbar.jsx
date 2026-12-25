@@ -33,12 +33,17 @@ export default function Navbar() {
         // Admin Routes
         if (isAdmin) {
             links.push(
-                { name: "Dashboard", href: "/dashboard", icon: <LayoutDashboard size={20} />, }
+                { name: "Dashboard", href: `/dashboard/${role}`, icon: <LayoutDashboard size={20} />, }
             );
         }
 
         return links;
     }, [isAdmin]);
+
+
+    if (pathname.includes("dashboard")) {
+        return null
+    }
 
     return (
         <>
