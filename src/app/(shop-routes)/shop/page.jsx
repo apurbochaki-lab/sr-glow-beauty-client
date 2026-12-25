@@ -5,6 +5,8 @@ import { unstable_noStore } from "next/cache";
 import ProductFilter from "@/components/shop-page/ProductFilter";
 import Pagination from "@/components/shop-page/Pagination";
 
+export const instant = false;  // Hide performance related errors
+
 export default async function Shop({
     searchParams,
     // products = [],
@@ -23,10 +25,10 @@ export default async function Shop({
     // console.log(category, sort)
 
 
-    unstable_noStore()
+    // unstable_noStore()
     const response = await getProducts(page, search, category, sort);
     const products = response?.data;
-    console.log(response)
+    // console.log(response)
 
 
     // Array validation

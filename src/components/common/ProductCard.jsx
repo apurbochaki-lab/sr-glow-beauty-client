@@ -87,7 +87,8 @@ export default function ProductCard({
                             src={imageUrl}
                             alt={imageAlt}
                             fill
-                            priority={isPriority}
+                            // priority={isPriority}
+                            loading="eager"
                             sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw"
                             className="object-contain transition-transform duration-500 ease-out group-hover:scale-110 motion-reduce:transition-none"
                         />

@@ -12,7 +12,7 @@ export default function Navbar() {
 
     // User Session :
     const { data: sessionData, isPending } = authClient.useSession()
-    console.log(sessionData)
+    // console.log(sessionData)
 
     // Session o Role-er dummy data
     const session = sessionData?.user
