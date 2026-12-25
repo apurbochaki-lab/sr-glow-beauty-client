@@ -33,7 +33,7 @@ export default function SidebarClient({ role = "customer", user }) {
             { icon: Person, label: "My Profile", href: "/dashboard/customer/my-profile" },
         ],
         admin: [
-            { icon: House, label: "Home", href: "/" },
+            { icon: House, label: "Home", href: "/dashboard/admin" },
             { icon: ChartBar, label: "Overview", href: "/dashboard/admin/overview" },
             { icon: Layers, label: "All Products", href: "/dashboard/admin/all-products" },
             { icon: SquarePlus, label: "Add Product", href: "/dashboard/admin/add-product" },

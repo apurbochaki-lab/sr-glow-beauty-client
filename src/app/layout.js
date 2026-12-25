@@ -61,7 +61,10 @@ export default function RootLayout({ children }) {
         </Suspense>
 
         {children}
-        <Footer />
+
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
 
         <Toaster />
       </body>
